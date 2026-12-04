@@ -15,9 +15,9 @@ A browser game built with Python and Streamlit.
 ```
 rock_paper_scissors/
 ├── app.py                 # Streamlit user interface
-├── game.py                # Game rules (no UI code)
+├── game.py                # Game rules 
 ├── assets/
-│   └── andri$tore_logo.svg.png  # Logo (header and browser tab)
+│   └── andri$tore_logo.svg.png  # Game Logo
 ├── tests/test_game.py     # Tests for the rules
 ├── requirements.txt       # Needed to run and deploy
 ├── requirements-dev.txt   # Adds pytest for local testing
@@ -45,29 +45,10 @@ Palette (`Ctrl+Shift+P`) and choose `.venv`.
 
 On macOS or Linux, use `python3 -m venv .venv` and `.venv/bin/python`.
 
-## Logo
-The app loads `assets/andri$tore_logo.svg.png` (a PNG image, despite the
-`.svg` in its name). It must be committed to git, or the deployed app cannot
-find it.
-
-To change the logo, put the new image in `assets/` and update the `LOGO` line
-near the top of `app.py`. The filename must match exactly, including upper and
-lower case.
-
 ## Run the tests
 ```powershell
 .\.venv\Scripts\python.exe -m pytest
 ```
-
-## Push your changes to GitHub
-Run these in the VS Code terminal:
-```powershell
-git status
-git add README.md app.py game.py requirements.txt tests/test_game.py assets/
-git commit -m "Add logo, footer and UI improvements"
-git push
-```
-`git status` lists what has changed. Add any other new files you want to keep.
 
 ## Deploy to Streamlit Community Cloud
 1. Push your latest changes to GitHub (see above).
