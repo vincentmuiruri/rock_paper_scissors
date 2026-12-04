@@ -26,3 +26,15 @@ def match_winner(user_score: int, computer_score: int, target: int) -> str | Non
     if target and computer_score >= target:
         return "computer"
     return None
+
+
+def win_streaks(results: list[str]) -> tuple[int, int]:
+    """Return the player's (current, best) winning streak.
+
+    Takes round results in order. A loss or a tie ends a streak.
+    """
+    current = best = 0
+    for result in results:
+        current = current + 1 if result == "user" else 0
+        best = max(best, current)
+    return current, best

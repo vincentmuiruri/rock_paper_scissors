@@ -1,6 +1,6 @@
 import pytest
 
-from game import CHOICES, computer_pick, decide_winner, match_winner
+from game import CHOICES, computer_pick, decide_winner, match_winner, win_streaks
 
 
 @pytest.mark.parametrize(
@@ -35,3 +35,16 @@ def test_match_winner():
     assert match_winner(1, 3, 3) == "computer"
     assert match_winner(2, 2, 3) is None
     assert match_winner(50, 0, 0) is None  # endless
+
+
+@pytest.mark.parametrize(
+    "results, expected",
+    [
+        ([], (0, 0)),
+        (["user", "user"], (2, 2)),
+        (["user", "user", "computer", "user"], (1, 2)),
+        (["user", "tie"], (0, 1)),
+    ],
+)
+def test_win_streaks(results, expected):
+    assert win_streaks(results) == expected

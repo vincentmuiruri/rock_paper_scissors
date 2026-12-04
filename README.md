@@ -6,12 +6,18 @@ A browser game built with Python and Streamlit.
 - Play against the computer, with a live scoreboard and round history
 - Match modes: first to 3, 5 or 10, or endless
 - Winning moves rain down the screen
+- Large move buttons and a result card that work on phones
+- Match progress bars, plus current and best win streaks
+- Match length and Reset in the sidebar
+- Andri\$tore logo and "Powered by Andri\$tore" footer
 
 ## Project structure
 ```
 rock_paper_scissors/
 ├── app.py                 # Streamlit user interface
 ├── game.py                # Game rules (no UI code)
+├── assets/
+│   └── andri$tore_logo.svg.png  # Logo (header and browser tab)
 ├── tests/test_game.py     # Tests for the rules
 ├── requirements.txt       # Needed to run and deploy
 ├── requirements-dev.txt   # Adds pytest for local testing
@@ -39,27 +45,35 @@ Palette (`Ctrl+Shift+P`) and choose `.venv`.
 
 On macOS or Linux, use `python3 -m venv .venv` and `.venv/bin/python`.
 
+## Logo
+The app loads `assets/andri$tore_logo.svg.png` (a PNG image, despite the
+`.svg` in its name). It must be committed to git, or the deployed app cannot
+find it.
+
+To change the logo, put the new image in `assets/` and update the `LOGO` line
+near the top of `app.py`. The filename must match exactly, including upper and
+lower case.
+
 ## Run the tests
 ```powershell
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-## Deploy to Streamlit Community Cloud
-1. Create an empty repository on GitHub named `rock_paper_scissors`
-   (do not add a README there).
-2. In the VS Code terminal, replace `YOUR_USERNAME` and run:
+## Push your changes to GitHub
+Run these in the VS Code terminal:
 ```powershell
-git init
-git add .
-git commit -m "Rock, Paper, Scissors game"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/rock_paper_scissors.git
-git push -u origin main
+git status
+git add README.md app.py game.py requirements.txt tests/test_game.py assets/
+git commit -m "Add logo, footer and UI improvements"
+git push
 ```
-3. Go to https://share.streamlit.io and sign in with GitHub.
-4. Click **Create app**, choose to deploy from GitHub, then select the
-   repository, branch `main` and main file `app.py`.
-5. Click **Deploy** and share the URL.
+`git status` lists what has changed. Add any other new files you want to keep.
 
-Later changes: `git add .`, `git commit -m "message"`, `git push`.
-The deployed app updates from GitHub.
+## Deploy to Streamlit Community Cloud
+1. Push your latest changes to GitHub (see above).
+2. Go to https://share.streamlit.io and sign in with GitHub.
+3. Click **Create app**, choose to deploy from GitHub, then select the
+   `rock_paper_scissors` repository, branch `main` and main file `app.py`.
+4. Click **Deploy** and share the URL.
+
+After that, the deployed app updates each time you push.
