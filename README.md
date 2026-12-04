@@ -15,9 +15,9 @@ A browser game built with Python and Streamlit.
 ```
 rock_paper_scissors/
 ├── app.py                 # Streamlit user interface
-├── game.py                # Game rules (no UI code)
+├── game.py                # Game rules 
 ├── assets/
-│   └── andri$tore_logo.svg.png  # Logo (header and browser tab)
+│   └── andri$tore_logo.svg.png  # Game Logo
 ├── tests/test_game.py     # Tests for the rules
 ├── requirements.txt       # Needed to run and deploy
 ├── requirements-dev.txt   # Adds pytest for local testing
